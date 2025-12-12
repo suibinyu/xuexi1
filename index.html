@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7年级数学学习网站</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📐 7年级数学学习平台</h1>
+            <p class="subtitle">轻松掌握数学知识，快乐学习每一天！</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#rational-numbers">有理数</a></li>
+                <li><a href="#expressions">整式</a></li>
+                <li><a href="#equations">一元一次方程</a></li>
+                <li><a href="#geometry">几何图形</a></li>
+                <li><a href="#practice">练习题</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- 首页欢迎区 -->
+        <section id="home" class="section active">
+            <h2>欢迎来到7年级数学学习平台</h2>
+            <div class="welcome-grid">
+                <div class="welcome-card" onclick="navigateToSection('rational-numbers')">
+                    <div class="card-icon">🔢</div>
+                    <h3>第一章：有理数</h3>
+                    <p>学习正数、负数、有理数的运算规则</p>
+                </div>
+                <div class="welcome-card" onclick="navigateToSection('expressions')">
+                    <div class="card-icon">📝</div>
+                    <h3>第二章：整式的加减</h3>
+                    <p>掌握单项式、多项式及其运算</p>
+                </div>
+                <div class="welcome-card" onclick="navigateToSection('equations')">
+                    <div class="card-icon">⚖️</div>
+                    <h3>第三章：一元一次方程</h3>
+                    <p>理解方程的概念和解法</p>
+                </div>
+                <div class="welcome-card" onclick="navigateToSection('geometry')">
+                    <div class="card-icon">📐</div>
+                    <h3>第四章：几何图形初步</h3>
+                    <p>认识点、线、面、角等基本图形</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 有理数 -->
+        <section id="rational-numbers" class="section">
+            <h2>第一章：有理数</h2>
+
+            <div class="knowledge-card">
+                <h3>1. 什么是有理数？</h3>
+                <div class="content">
+                    <p><strong>有理数</strong>包括：整数和分数的统称。</p>
+                    <ul>
+                        <li><strong>正整数：</strong>1, 2, 3, 4, ...</li>
+                        <li><strong>0：</strong>既不是正数也不是负数</li>
+                        <li><strong>负整数：</strong>-1, -2, -3, -4, ...</li>
+                        <li><strong>分数：</strong>1/2, -3/4, 0.5 等</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="knowledge-card">
+                <h3>2. 数轴</h3>
+                <div class="content">
+                    <p>数轴是一条规定了<strong>原点</strong>、<strong>正方向</strong>和<strong>单位长度</strong>的直线。</p>
+                    <div class="number-line">
+                        <svg width="100%" height="80" viewBox="0 0 600 80">
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                    <polygon points="0 0, 10 3, 0 6" fill="#333" />
+                                </marker>
+                            </defs>
+                            <line x1="50" y1="40" x2="550" y2="40" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            <line x1="150" y1="30" x2="150" y2="50" stroke="#333" stroke-width="2"/>
+                            <line x1="250" y1="30" x2="250" y2="50" stroke="#333" stroke-width="2"/>
+                            <line x1="350" y1="30" x2="350" y2="50" stroke="#333" stroke-width="2"/>
+                            <line x1="450" y1="30" x2="450" y2="50" stroke="#333" stroke-width="2"/>
+                            <text x="145" y="70" text-anchor="middle">-1</text>
+                            <text x="245" y="70" text-anchor="middle">0</text>
+                            <text x="345" y="70" text-anchor="middle">1</text>
+                            <text x="445" y="70" text-anchor="middle">2</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="knowledge-card">
+                <h3>3. 有理数的运算</h3>
+                <div class="content">
+                    <div class="formula-box">
+                        <h4>加法法则：</h4>
+                        <ul>
+                            <li>同号两数相加：取相同符号，并把绝对值相加</li>
+                            <li>异号两数相加：取绝对值较大的符号，并用较大的绝对值减去较小的绝对值</li>
+                        </ul>
+                    </div>
+                    <div class="example-box">
+                        <h4>例题：</h4>
+                        <p>① (-5) + (-3) = -(5 + 3) = -8</p>
+                        <p>② (-5) + 3 = -(5 - 3) = -2</p>
+                        <p>③ 5 + (-3) = +(5 - 3) = 2</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-box">
+                <h4>试一试：计算下列算式</h4>
+                <div class="calculator">
+                    <input type="text" id="calc-input" placeholder="例如: -5 + 3" />
+                    <button onclick="calculate()">计算</button>
+                    <div id="calc-result"></div>
+                </div>
+            </div>
+
+            <!-- 可视化：交互式数轴 -->
+            <div class="visualization-box">
+                <h4>可视化：交互式数轴</h4>
+                <p>输入一个数字（-5 到 5），看看它在数轴上的位置：</p>
+                <input type="number" id="numberLineInput" min="-5" max="5" value="0" step="0.5" />
+                <canvas id="numberLineCanvas" width="600" height="150"></canvas>
+            </div>
+
+            <!-- 可视化：温度计模型 -->
+            <div class="visualization-box">
+                <h4>可视化：温度计模型（理解正负数）</h4>
+                <p>点击按钮改变温度，观察正负数的变化：</p>
+                <div class="thermometer-controls">
+                    <button id="tempUp">升温 +5°C</button>
+                    <button id="tempDown">降温 -5°C</button>
+                </div>
+                <canvas id="thermometerCanvas" width="300" height="400"></canvas>
+            </div>
+        </section>
+
+        <!-- 整式的加减 -->
+        <section id="expressions" class="section">
+            <h2>第二章：整式的加减</h2>
+
+            <div class="knowledge-card">
+                <h3>1. 单项式</h3>
+                <div class="content">
+                    <p><strong>单项式：</strong>由数字和字母的乘积组成的代数式。</p>
+                    <div class="formula-box">
+                        <p>例如：3x、-2ab²、5</p>
+                        <p><strong>系数：</strong>单项式中的数字因数</p>
+                        <p><strong>次数：</strong>所有字母指数的和</p>
+                    </div>
+                    <div class="example-box">
+                        <h4>例题：</h4>
+                        <p>-3x²y 的系数是 -3，次数是 2+1=3</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="knowledge-card">
+                <h3>2. 多项式</h3>
+                <div class="content">
+                    <p><strong>多项式：</strong>几个单项式的和。</p>
+                    <div class="formula-box">
+                        <p>例如：3x² + 2x - 5</p>
+                        <p><strong>项：</strong>多项式中的每个单项式</p>
+                        <p><strong>次数：</strong>多项式中次数最高的项的次数</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="knowledge-card">
+                <h3>3. 合并同类项</h3>
+                <div class="content">
+                    <p><strong>同类项：</strong>所含字母相同，并且相同字母的指数也相同的项。</p>
+                    <div class="example-box">
+                        <h4>例题：化简 3x + 2y - x + 5y</h4>
+                        <p>解：3x - x + 2y + 5y</p>
+                        <p>= (3-1)x + (2+5)y</p>
+                        <p>= 2x + 7y</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 可视化：同类项合并动画 -->
+            <div class="visualization-box">
+                <h4>可视化：同类项合并动画</h4>
+                <p>点击按钮，观看同类项如何合并：</p>
+                <button id="mergeLikeTerms">开始演示</button>
+                <div id="likeTermsDemo" class="like-terms-demo"></div>
+            </div>
+        </section>
+
+        <!-- 一元一次方程 -->
+        <section id="equations" class="section">
+            <h2>第三章：一元一次方程</h2>
+
+            <div class="knowledge-card">
+                <h3>1. 什么是方程？</h3>
+                <div class="content">
+                    <p><strong>方程：</strong>含有未知数的等式。</p>
+                    <p><strong>一元一次方程：</strong>只含有一个未知数，未知数的次数是1的方程。</p>
+                    <div class="formula-box">
+                        <p>标准形式：ax + b = 0 (a ≠ 0)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="knowledge-card">
+                <h3>2. 解方程的步骤</h3>
+                <div class="content">
+                    <ol>
+                        <li><strong>去分母：</strong>方程两边同乘各分母的最小公倍数</li>
+                        <li><strong>去括号：</strong>按照去括号法则</li>
+                        <li><strong>移项：</strong>把含未知数的项移到一边，常数项移到另一边</li>
+                        <li><strong>合并同类项：</strong>化成 ax = b 的形式</li>
+                        <li><strong>系数化为1：</strong>两边同除以未知数的系数</li>
+                    </ol>
+                    <div class="example-box">
+                        <h4>例题：解方程 3x + 5 = 2x + 8</h4>
+                        <p><strong>解：</strong></p>
+                        <p>3x - 2x = 8 - 5　　(移项)</p>
+                        <p>x = 3　　(合并同类项)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive-box">
+                <h4>方程求解器</h4>
+                <div class="equation-solver">
+                    <p>解方程：<span id="eq-question">2x + 5 = 11</span></p>
+                    <input type="number" id="eq-answer" placeholder="输入 x 的值" />
+                    <button onclick="checkEquation()">检查答案</button>
+                    <button onclick="newEquation()">新题目</button>
+                    <div id="eq-result"></div>
+                </div>
+            </div>
+
+            <!-- 可视化：天平模型 -->
+            <div class="visualization-box">
+                <h4>可视化：天平模型（理解等式）</h4>
+                <p>方程就像天平，左右两边保持平衡：</p>
+                <canvas id="balanceCanvas" width="600" height="300"></canvas>
+                <p class="tip">当天平平衡时，等式成立。这个例子展示：3x + 6 = 15，解得 x = 3</p>
+            </div>
+        </section>
+
+        <!-- 几何图形初步 -->
+        <section id="geometry" class="section">
+            <h2>第四章：几何图形初步</h2>
+
+            <div class="knowledge-card">
+                <h3>1. 点、线、面、体</h3>
+                <div class="content">
+                    <ul>
+                        <li><strong>点：</strong>没有大小，只有位置</li>
+                        <li><strong>线：</strong>点运动的轨迹</li>
+                        <li><strong>面：</strong>线运动的轨迹</li>
+                        <li><strong>体：</strong>面运动的轨迹</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="knowledge-card">
+                <h3>2. 角的概念</h3>
+                <div class="content">
+                    <p><strong>角：</strong>由两条有公共端点的射线组成的图形。</p>
+                    <div class="formula-box">
+                        <h4>角的分类：</h4>
+                        <ul>
+                            <li>锐角：0° < α < 90°</li>
+                            <li>直角：α = 90°</li>
+                            <li>钝角：90° < α < 180°</li>
+                            <li>平角：α = 180°</li>
+                            <li>周角：α = 360°</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="knowledge-card">
+                <h3>3. 角度制与弧度制</h3>
+                <div class="content">
+                    <div class="formula-box">
+                        <p>1周角 = 360°</p>
+                        <p>1平角 = 180°</p>
+                        <p>1° = 60′ (60分)</p>
+                        <p>1′ = 60″ (60秒)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 可视化：角度测量器 -->
+            <div class="visualization-box">
+                <h4>可视化：交互式角度测量器</h4>
+                <p>拖动滑块，观察不同角度及其类型：</p>
+                <div class="angle-control">
+                    <label for="angleSlider">角度：<span id="angleValue">45</span>°</label>
+                    <input type="range" id="angleSlider" min="0" max="180" value="45" />
+                </div>
+                <canvas id="angleCanvas" width="600" height="300"></canvas>
+            </div>
+        </section>
+
+        <!-- 练习题 -->
+        <section id="practice" class="section">
+            <h2>综合练习题</h2>
+
+            <div class="quiz-container">
+                <div class="quiz-question" id="quiz-question">
+                    <h3>题目 <span id="quiz-number">1</span>：</h3>
+                    <p id="question-text"></p>
+                    <div id="quiz-options"></div>
+                </div>
+                <div class="quiz-controls">
+                    <button onclick="checkAnswer()">提交答案</button>
+                    <button onclick="nextQuestion()">下一题</button>
+                </div>
+                <div id="quiz-feedback"></div>
+                <div class="quiz-score">
+                    <p>得分：<span id="score">0</span> / <span id="total">0</span></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 7年级数学学习平台 | 让数学学习变得简单有趣</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
